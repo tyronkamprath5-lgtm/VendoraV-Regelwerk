@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Regelwerk | FiveM</title>
+    <style>
+        /* --- DESIGN & FARBEN (Dark Mode) --- */
+        :root {
+            --bg-color: #121212;
+            --sidebar-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #00bcd4; /* Ein modernes Cyan - kann geändert werden */
+            --header-bg: #1a1a1a;
+            --section-bg: #1e1e1e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden; /* Verhindert Scrollen des Body, wir scrollen nur den Inhalt */
+        }
+
+        /* --- SIDEBAR NAVIGATION --- */
+        nav {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+            flex-shrink: 0;
+        }
+
+        nav h2 {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        nav a {
+            color: #b0b0b0;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        /* --- HAUPTINHALT --- */
+        main {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto; /* Scrollbar nur hier */
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- REGEL-SEKTIONEN --- */
+        section {
+            background-color: var(--section-bg);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--accent-color);
+        }
+
+        h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* --- MOBILE ANPASSUNG --- */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow: auto;
+            }
+            nav {
+                width: 100%;
+                box-sizing: border-box;
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>Dein Server Name</h2>
+        <a href="#allgemein">§1 Allgemeine Regeln</a>
+        <a href="#begriffe">§2 RP-Begriffe</a>
+        <a href="#fraktionen">§3 Fraktionsregeln</a>
+        <a href="#safezones">§4 Safezones</a>
+        <a href="#bans">§5 Bans & Support</a>
+    </nav>
+
+    <main>
+        <div class="container">
+            <h1>Server Regelwerk</h1>
+            <p style="text-align: center; margin-bottom: 30px; opacity: 0.7;">
+                Unwissenheit schützt vor Strafe nicht. Stand: 2024
+            </p>
+
+            <section id="allgemein">
+                <h3>§1 Allgemeine Regeln</h3>
+                <ul>
+                    <li><strong>Respektvoller Umgang:</strong> Beleidigungen, Rassismus oder Diskriminierung werden sofort mit einem Ban bestraft.</li>
+                    <li><strong>Hacking/Modding:</strong> Die Nutzung von Drittanbieter-Software (Cheats, Crosshair etc.) ist verboten.</li>
+                    <li><strong>Bugusing:</strong> Spielfehler dürfen nicht ausgenutzt werden. Melde diese bitte sofort im Support.</li>
+                    <li><strong>Werbung:</strong> Fremdwerbung für andere Server ist untersagt.</li>
+                </ul>
+            </section>
+
+            <section id="begriffe">
+                <h3>§2 Wichtige Roleplay-Begriffe</h3>
+                <ul>
+                    <li><span class="highlight">RDM (Random Deathmatch):</span> Das Töten oder Angreifen von Spielern ohne RP-Hintergrund ist verboten.</li>
+                    <li><span class="highlight">VDM (Vehicle Deathmatch):</span> Fahrzeuge dürfen nicht als Waffe verwendet werden, um Spieler zu überfahren.</li>
+                    <li><span class="highlight">Meta-Gaming:</span> Informationen, die du außerhalb des Spiels (Discord, Stream) erhältst, dürfen im RP nicht verwendet werden.</li>
+                    <li><span class="highlight">Power-RP:</span> Du darfst anderen Spielern kein RP aufzwingen, das ihnen keine Möglichkeit zur Reaktion lässt.</li>
+                    <li><span class="highlight">New Life Rule:</span> Wenn du stirbst und im Krankenhaus aufwachst, kannst du dich an die Situation deines Todes nicht erinnern.</li>
+                </ul>
+            </section>
+
+            <section id="fraktionen">
+                <h3>§3 Fraktionsregeln (Polizei / Medics / Gangs)</h3>
+                <ul>
+                    <li>Korruption bei staatlichen Fraktionen ist nur mit Genehmigung der Projektleitung erlaubt.</li>
+                    <li>Das Ausrauben von Medics im Dienst ist strengstens untersagt.</li>
+                    <li>Gang-Kriege müssen vorher angekündigt werden.</li>
+                </ul>
+            </section>
+
+            <section id="safezones">
+                <h3>§4 Safezones</h3>
+                <p>In folgenden Bereichen ist jegliche Gewaltanwendung verboten:</p>
+                <ul>
+                    <li>Krankenhaus (MD)</li>
+                    <li>Polizeistation (PD)</li>
+                    <li>Autohändler & Tuning-Werkstatt</li>
+                    <li>Würfelpark (Community Treffpunkt)</li>
+                </ul>
+            </section>
+
+            <section id="bans">
+                <h3>§5 Bans & Support</h3>
+                <ul>
+                    <li>Entbannungsanträge können nur im Discord gestellt werden.</li>
+                    <li>Diskussionen mit Teammitgliedern über Strafen sind ingame zu unterlassen.</li>
+                </ul>
+            </section>
+            
+            <footer style="text-align: center; margin-top: 50px; font-size: 0.8rem; opacity: 0.5;">
+                &copy; 2024 Dein Server Team. Erstellt mit Hilfe von AI.
+            </footer>
+        </div>
+    </main>
+
+</body>
+</html>
